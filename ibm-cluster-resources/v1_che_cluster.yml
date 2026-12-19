@@ -1,0 +1,83 @@
+apiVersion: org.eclipse.che/v1
+kind: CheCluster
+metadata:
+  name: codeready-workspaces
+  namespace: codeready-workspaces
+  finalizers:
+    - oauthclients.finalizers.che.eclipse.org
+    - cheWorkspaces.clusterpermissions.finalizers.che.eclipse.org
+    - namespaces-editor.permissions.finalizers.che.eclipse.org
+    - devWorkspace.permissions.finalizers.che.eclipse.org
+    - consolelink.finalizers.che.eclipse.org
+    - cheGateway.clusterpermissions.finalizers.che.eclipse.org
+    - checluster.che.eclipse.org
+spec:
+  auth:
+    identityProviderURL: >-
+      https://keycloak-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud/auth
+    updateAdminPassword: false
+    nativeUserMode: true
+    openShiftoAuth: true
+    oAuthSecret: rNb8iPDmr5Cn
+    oAuthClientName: codeready-workspaces-openshift-identity-provider-110wbc
+    externalIdentityProvider: false
+    identityProviderRoute: {}
+    identityProviderRealm: codeready
+    identityProviderIngress: {}
+    identityProviderClientId: codeready-public
+    identityProviderSecret: che-identity-secret
+    identityProviderPostgresSecret: che-identity-postgres-secret
+    identityProviderContainerResources:
+      limits: {}
+      request: {}
+  database:
+    externalDb: false
+    chePostgresDb: dbche
+    chePostgresPort: '5432'
+    chePostgresHostName: postgres
+    chePostgresSecret: che-postgres-secret
+    chePostgresContainerResources:
+      limits: {}
+      request: {}
+  devWorkspace:
+    enable: true
+  imagePuller:
+    enable: false
+    spec: {}
+  k8s: {}
+  metrics:
+    enable: false
+  server:
+    cheDebug: 'false'
+    cheLogLevel: INFO
+    cheFlavor: codeready
+    tlsSupport: true
+    selfSignedCert: false
+    gitSelfSignedCert: false
+    externalPluginRegistry: false
+    externalDevfileRegistry: false
+    useInternalClusterSVCNames: false
+    allowUserDefinedWorkspaceNamespaces: true
+    serverExposureStrategy: multi-host
+    dashboardRoute: {}
+    dashboardIngress: {}
+    cheServerRoute: {}
+    cheServerIngress: {}
+    devfileRegistryRoute: {}
+    devfileRegistryIngress: {}
+    devfileRegistryImage: 'docker.io/jheinnic/devfileregistry-rhel8:1.0.0'
+    pluginRegistryRoute: {}
+    pluginRegistryIngress: {}
+    pluginRegistryImage: 'docker.io/jheinnic/pluginregistry-rhel8:1.0.0'
+    customCheProperties:
+      CHE_WORKSPACE_DEFAULT__CPU__LIMIT__CORES: '0.3'
+      CHE_WORKSPACE_DEFAULT__CPU__REQUEST__CORES: '0.03'
+      CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__LIMIT__CORES: '0.3'
+      CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__REQUEST__CORES: '0.03'
+      CHE_WORKSPACE_STOP_ROLE_ENABLED: 'true'
+    cheHost: >-
+      codeready-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+  storage:
+    preCreateSubPaths: true
+    pvcClaimSize: 1Gi
+    pvcStrategy: unique

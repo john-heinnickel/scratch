@@ -1,0 +1,16 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  name: cluster
+spec:
+  identityProviders:
+  - name: github-idp 
+    mappingMethod: claim 
+    type: GitHub
+    github:
+      clientID: 30b6875c2f1a38ca5679
+      clientSecret: 
+        name: gitibm-oidc
+      organizations: 
+      - thermofisher-jch
+

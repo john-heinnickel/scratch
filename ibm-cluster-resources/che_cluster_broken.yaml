@@ -1,0 +1,248 @@
+Name:         codeready-workspaces
+Namespace:    codeready-workspaces
+Labels:       <none>
+Annotations:  che.eclipse.org/cheClusterV2alpha1Spec:
+                enabled: true
+                gateway:
+                  enabled: false
+                  host: codeready-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+                k8s: {}
+                workspaceDomainEndpoints: {}
+API Version:  org.eclipse.che/v1
+Kind:         CheCluster
+Metadata:
+  Creation Timestamp:  2021-11-06T05:55:20Z
+  Finalizers:
+    oauthclients.finalizers.che.eclipse.org
+    cheWorkspaces.clusterpermissions.finalizers.che.eclipse.org
+    namespaces-editor.permissions.finalizers.che.eclipse.org
+    devWorkspace.permissions.finalizers.che.eclipse.org
+    consolelink.finalizers.che.eclipse.org
+    cheGateway.clusterpermissions.finalizers.che.eclipse.org
+    checluster.che.eclipse.org
+  Generation:  24
+  Managed Fields:
+    API Version:  org.eclipse.che/v1
+    Fields Type:  FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .:
+          f:kubectl.kubernetes.io/last-applied-configuration:
+      f:spec:
+        .:
+        f:auth:
+          .:
+          f:externalIdentityProvider:
+          f:openShiftoAuth:
+        f:database:
+          .:
+          f:externalDb:
+        f:server:
+          .:
+          f:allowUserDefinedWorkspaceNamespaces:
+          f:cheFlavor:
+          f:customCheProperties:
+            .:
+            f:CHE_WORKSPACE_DEFAULT__CPU__REQUEST__CORES:
+            f:CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__REQUEST__CORES:
+            f:CHE_WORKSPACE_STOP_ROLE_ENABLED:
+          f:selfSignedCert:
+          f:tlsSupport:
+        f:storage:
+          .:
+          f:preCreateSubPaths:
+          f:pvcClaimSize:
+    Manager:      kubectl-client-side-apply
+    Operation:    Update
+    Time:         2021-11-06T05:55:20Z
+    API Version:  org.eclipse.che/v1
+    Fields Type:  FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:che.eclipse.org/cheClusterV1Spec:
+        f:finalizers:
+          .:
+          v:"cheGateway.clusterpermissions.finalizers.che.eclipse.org":
+          v:"cheWorkspaces.clusterpermissions.finalizers.che.eclipse.org":
+          v:"checluster.che.eclipse.org":
+          v:"consolelink.finalizers.che.eclipse.org":
+          v:"devWorkspace.permissions.finalizers.che.eclipse.org":
+          v:"namespaces-editor.permissions.finalizers.che.eclipse.org":
+          v:"oauthclients.finalizers.che.eclipse.org":
+      f:spec:
+        f:auth:
+          f:identityProviderClientId:
+          f:identityProviderContainerResources:
+            .:
+            f:limits:
+            f:request:
+          f:identityProviderIngress:
+          f:identityProviderPostgresSecret:
+          f:identityProviderRealm:
+          f:identityProviderRoute:
+          f:identityProviderSecret:
+          f:identityProviderURL:
+          f:nativeUserMode:
+          f:oAuthClientName:
+          f:oAuthSecret:
+          f:updateAdminPassword:
+        f:database:
+          f:chePostgresContainerResources:
+            .:
+            f:limits:
+            f:request:
+          f:chePostgresDb:
+          f:chePostgresHostName:
+          f:chePostgresPort:
+          f:chePostgresSecret:
+        f:devWorkspace:
+        f:imagePuller:
+          .:
+          f:enable:
+          f:spec:
+        f:k8s:
+        f:metrics:
+        f:server:
+          f:cheDebug:
+          f:cheHost:
+          f:cheLogLevel:
+          f:cheServerIngress:
+          f:cheServerRoute:
+          f:dashboardIngress:
+          f:dashboardRoute:
+          f:devfileRegistryIngress:
+          f:devfileRegistryRoute:
+          f:externalDevfileRegistry:
+          f:externalPluginRegistry:
+          f:gitSelfSignedCert:
+          f:pluginRegistryIngress:
+          f:pluginRegistryRoute:
+          f:serverExposureStrategy:
+          f:useInternalClusterSVCNames:
+      f:status:
+        .:
+        f:cheClusterRunning:
+        f:cheURL:
+        f:cheVersion:
+        f:dbProvisioned:
+        f:devfileRegistryURL:
+        f:devworkspaceStatus:
+          .:
+          f:gatewayHost:
+          f:gatewayPhase:
+          f:phase:
+          f:workspaceBaseDomain:
+        f:gitHubOAuthProvisioned:
+        f:keycloakProvisioned:
+        f:keycloakURL:
+        f:openShiftoAuthProvisioned:
+        f:pluginRegistryURL:
+    Manager:      manager
+    Operation:    Update
+    Time:         2021-11-09T04:23:50Z
+    API Version:  org.eclipse.che/v1
+    Fields Type:  FieldsV1
+    fieldsV1:
+      f:spec:
+        f:devWorkspace:
+          f:enable:
+        f:metrics:
+          f:enable:
+        f:server:
+          f:customCheProperties:
+            f:CHE_WORKSPACE_DEFAULT__CPU__LIMIT__CORES:
+            f:CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__LIMIT__CORES:
+          f:pluginRegistryImage:
+        f:storage:
+          f:pvcStrategy:
+    Manager:         Mozilla
+    Operation:       Update
+    Time:            2021-11-09T04:49:01Z
+  Resource Version:  1341225
+  UID:               75375eb5-3392-49ea-a7f0-fde700d44c60
+Spec:
+  Auth:
+    External Identity Provider:   false
+    Identity Provider Client Id:  codeready-public
+    Identity Provider Container Resources:
+      Limits:
+      Request:
+    Identity Provider Ingress:
+    Identity Provider Postgres Secret:  che-identity-postgres-secret
+    Identity Provider Realm:            codeready
+    Identity Provider Route:
+    Identity Provider Secret:  che-identity-secret
+    Identity Provider URL:     https://keycloak-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud/auth
+    Native User Mode:          true
+    O Auth Client Name:        codeready-workspaces-openshift-identity-provider-110wbc
+    O Auth Secret:             rNb8iPDmr5Cn
+    Open Shifto Auth:          true
+    Update Admin Password:     false
+  Database:
+    Che Postgres Container Resources:
+      Limits:
+      Request:
+    Che Postgres Db:         dbche
+    Che Postgres Host Name:  postgres
+    Che Postgres Port:       5432
+    Che Postgres Secret:     che-postgres-secret
+    External Db:             false
+  Dev Workspace:
+    Enable:  true
+  Image Puller:
+    Enable:  false
+    Spec:
+  k8s:
+  Metrics:
+    Enable:  false
+  Server:
+    Allow User Defined Workspace Namespaces:  true
+    Che Debug:                                false
+    Che Flavor:                               codeready
+    Che Host:                                 codeready-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+    Che Log Level:                            INFO
+    Che Server Ingress:
+    Che Server Route:
+    Custom Che Properties:
+      CHE_WORKSPACE_DEFAULT__CPU__LIMIT__CORES:            0.28
+      CHE_WORKSPACE_DEFAULT__CPU__REQUEST__CORES:          0.03
+      CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__LIMIT__CORES:    0.28
+      CHE_WORKSPACE_SIDECAR_DEFAULT__CPU__REQUEST__CORES:  0.03
+      CHE_WORKSPACE_STOP_ROLE_ENABLED:                     true
+    Dashboard Ingress:
+    Dashboard Route:
+    Devfile Registry Ingress:
+    Devfile Registry Route:
+    External Devfile Registry:  false
+    External Plugin Registry:   false
+    Git Self Signed Cert:       false
+    Plugin Registry Image:      docker.io/jheinnic/pluginregistry-rhel8:1.0.0
+    Plugin Registry Ingress:
+    Plugin Registry Route:
+    Self Signed Cert:                false
+    Server Exposure Strategy:        multi-host
+    Tls Support:                     true
+    Use Internal Cluster SVC Names:  false
+  Storage:
+    Pre Create Sub Paths:  true
+    Pvc Claim Size:        1Gi
+    Pvc Strategy:          unique
+Status:
+  Che Cluster Running:   Available
+  Che URL:               https://codeready-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+  Che Version:           2.12.1
+  Db Provisioned:        true
+  Devfile Registry URL:  https://devfile-registry-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+  Devworkspace Status:
+    Gateway Host:                codeready-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+    Gateway Phase:               Inactive
+    Phase:                       Active
+    Workspace Base Domain:       csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud
+  Git Hub O Auth Provisioned:    false
+  Keycloak Provisioned:          true
+  Keycloak URL:                  https://keycloak-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud/auth
+  Open Shifto Auth Provisioned:  true
+  Plugin Registry URL:           https://plugin-registry-codeready-workspaces.csd-k8s-demo-0cc5678638ed51c2a34ed6691df3acb6-0000.us-south.containers.appdomain.cloud/v3
+Events:                          <none>

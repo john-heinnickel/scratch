@@ -1,0 +1,14 @@
+kind: Secret
+apiVersion: v1
+metadata:
+  name: github-oauth-config
+  namespace: openshift-workspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: oauth-scm-configuration
+  annotations:
+    che.eclipse.org/oauth-scm-server: github
+type: Opaque
+data:
+  id: ZTk5NTEzY2QyZmU4MDMzZDllNDUK
+  secret: ZDBlYmVlMTJhNzg1MWE2N2I2NjNhMzkzZGVhYTNjZWM1MWMyNzc2NAo=

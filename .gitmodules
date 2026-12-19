@@ -1,0 +1,6 @@
+[submodule "devfile"]
+	path = devfile
+	url = https://github.com/john-heinnickel/devfile.git
+[submodule "openshift-dev-cluster"]
+	path = openshift-dev-cluster
+	url = https://github.com/john-heinnickel/openshift-dev-cluster.git
